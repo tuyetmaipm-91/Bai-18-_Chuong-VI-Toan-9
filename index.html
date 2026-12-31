@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 18: Hàm số y = ax² (a ≠ 0) — Toán 9 Tập 2 | GV: Phạm Thị Tuyết Mai</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #0b1630;
+      --navy-900: #0f1e3d;
+      --navy-800: #1b3563;
+      --navy-700: #234580;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --gold-100: #fef3c7;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.14), transparent 45%),
+                  linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 48%, var(--navy-800) 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 30, 61, 0.22);
+    }
+    .tab-btn:not(.active):hover {
+      background-color: #e2e8f0;
+      color: var(--navy-900);
+    }
+    .card-elevated {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-elevated:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .math-fallback {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.05em;
+      white-space: nowrap;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .math-frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+    input[type="range"] {
+      accent-color: #1b3563;
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-item {
+      border-left: 3px solid #cbd5e1;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .step-item.revealed {
+      border-left-color: #f59e0b;
+      background-color: #fffbeb;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[#0f1e3d] text-[#fbbf24] font-bold flex items-center justify-center shadow-sm shrink-0 text-sm tracking-tight">
+          18
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-slate-900 text-sm sm:text-base truncate">
+            Bài 18 • Chương VI: Hàm số y = ax² (a ≠ 0)
+          </div>
+          <div class="text-xs text-slate-500 truncate">
+            <span class="font-semibold text-[#1b3563]">GV: Phạm Thị Tuyết Mai</span> • Trường THCS Trần Phú • Năm học 2026 – 2027
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5">
+          <span class="text-amber-500 text-sm" aria-hidden="true">★</span>
+          <span id="headerProgressText" class="text-xs font-semibold text-slate-700">Tiến độ: 0%</span>
+          <div class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-11">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Bài 18. <span class="text-[#fbbf24]">Hàm số y = ax² (a ≠ 0)</span>
+          </h1>
+        </div>
+
+        <!-- Glassmorphic Teacher Card -->
+        <div class="lg:col-span-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center gap-3.5 pb-3.5 border-b border-white/15">
+              <div class="w-12 h-12 rounded-xl bg-[#fbbf24] text-[#0f1e3d] font-extrabold text-lg flex items-center justify-center shadow shrink-0">
+                TM
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Giáo viên biên soạn</div>
+                <div class="text-base font-bold text-white">Phạm Thị Tuyết Mai</div>
+                <div class="text-xs text-slate-300">Trường THCS Trần Phú</div>
+              </div>
+            </div>
+            <div class="pt-3 text-xs sm:text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-300">Năm học:</span>
+                <span class="font-bold text-[#fbbf24]">2026 – 2027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Navigation Tabs -->
+  <nav class="sticky top-16 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto">
+      <button type="button" id="tabBtn-theory" data-tab="theory" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2">
+        <span>📐</span><span>1. Lý thuyết &amp; Đồ thị</span>
+      </button>
+      <button type="button" id="tabBtn-practice-app" data-tab="practice-app" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap flex items-center gap-2">
+        <span>💡</span><span>2. Luyện tập &amp; Vận dụng</span>
+      </button>
+      <button type="button" id="tabBtn-exercises" data-tab="exercises" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap flex items-center gap-2">
+        <span>📝</span><span>3. Bài tập SGK (6.1–6.7)</span>
+      </button>
+      <button type="button" id="tabBtn-quiz" data-tab="quiz" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap flex items-center gap-2">
+        <span>⏱️</span><span>4. Thực hành làm bài</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: LÝ THUYẾT & ĐỒ THỊ TƯƠNG TÁC ==================== -->
+    <section id="panel-theory" class="space-y-6">
+      <!-- Learning Objectives & Opening Problem -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 card-elevated rounded-2xl p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3 flex items-center gap-1.5">
+            <span>🎯</span><span>Định hướng bài học</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+              <div class="font-bold text-slate-800 text-xs mb-2">Khái niệm, thuật ngữ</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Hàm số $y = ax^2$ ($a \ne 0$)</li>
+                <li>Đồ thị parabol đỉnh $O(0;0)$</li>
+                <li>Trục đối xứng $Oy$</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200/70">
+              <div class="font-bold text-slate-800 text-xs mb-2">Kiến thức, kĩ năng</div>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Lập bảng giá trị và tính $y$ theo $x$</li>
+                <li>Vẽ đồ thị parabol $y = ax^2$</li>
+                <li>Nhận biết tính đối xứng và giải toán thực tế</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 card-elevated rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2 flex items-center gap-1.5">
+              <span>🌉</span><span>Tình huống mở đầu (Trang 4) — Bài toán cây cầu treo</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+              Một cây cầu treo có trụ tháp đôi cao $75\text{ m}$ so với mặt của cây cầu và cách nhau $400\text{ m}$. Các dây cáp có dạng đồ thị của hàm số $y = ax^2$ ($a \ne 0$) và được treo trên các đỉnh tháp. Tìm chiều cao $CH$ của dây cáp biết điểm $H$ cách tâm $O$ của cây cầu $100\text{ m}$ (giả sử mặt cầu bằng phẳng).
+            </p>
+          </div>
+          <div class="pt-2">
+            <button type="button" id="toggleOpeningAnswerBtn" class="text-xs sm:text-sm font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1.5">
+              <span>✨</span><span id="toggleOpeningAnswerLabel">Xem đáp án sau khi học xong</span>
+            </button>
+            <div id="openingAnswerBox" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+              Parabol đi qua đỉnh tháp $B(200; 75)$ nên $75 = a \cdot 200^2 \Rightarrow a = 0{,}001875$. Tại $x = 100\text{ m}$, chiều cao dây cáp là $CH = 0{,}001875 \cdot 100^2 = \mathbf{18{,}75\text{ m}}$.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE PARABOLA LAB -->
+      <div class="card-elevated rounded-2xl overflow-hidden border-2 border-[#1b3563]/15">
+        <div class="bg-[#0f1e3d] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Phòng thí nghiệm tương tác</div>
+            <h2 class="text-lg sm:text-xl font-bold">Khám phá đồ thị Parabol $y = ax^2$ ($a \ne 0$)</h2>
+          </div>
+          <div id="labFormulaBadge" class="px-4 py-1.5 rounded-xl bg-white/10 border border-amber-300/40 text-amber-300 font-bold text-base sm:text-lg">
+            y = 1x²
+          </div>
+        </div>
+
+        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Canvas Column -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-inner">
+              <canvas id="parabolaCanvas" class="w-full block" style="height: 390px;"></canvas>
+            </div>
+            <!-- Live 5-Point Value Table -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Bảng giá trị 5 điểm đối xứng (cập nhật tự động)</span>
+                <span class="text-[11px] text-slate-500">Đỉnh $O(0;0)$ • Trục đối xứng $Oy$</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-center text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr class="bg-[#0f1e3d] text-white">
+                      <th class="py-1.5 px-2 border border-slate-300 font-semibold">$x$</th>
+                      <th class="py-1.5 px-2 border border-slate-300">$-2$</th>
+                      <th class="py-1.5 px-2 border border-slate-300">$-1$</th>
+                      <th class="py-1.5 px-2 border border-slate-300 bg-amber-500 text-slate-950 font-bold">$0$</th>
+                      <th class="py-1.5 px-2 border border-slate-300">$1$</th>
+                      <th class="py-1.5 px-2 border border-slate-300">$2$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="bg-white font-semibold text-slate-800">
+                      <td class="py-2 px-2 border border-slate-300 bg-slate-100 text-[#1b3563]">$y = ax^2$</td>
+                      <td id="tblY-m2" class="py-2 px-2 border border-slate-300">4</td>
+                      <td id="tblY-m1" class="py-2 px-2 border border-slate-300">1</td>
+                      <td id="tblY-0" class="py-2 px-2 border border-slate-300 bg-amber-50 font-bold text-amber-700">0</td>
+                      <td id="tblY-p1" class="py-2 px-2 border border-slate-300">1</td>
+                      <td id="tblY-p2" class="py-2 px-2 border border-slate-300">4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Slider a -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="sliderA" class="text-xs sm:text-sm font-bold text-slate-800">Hệ số $a$ ($a \ne 0$):</label>
+                <span id="valALabel" class="px-2.5 py-0.5 rounded-lg bg-[#0f1e3d] text-amber-300 font-bold text-sm">a = 1</span>
+              </div>
+              <input id="sliderA" type="range" min="-3" max="3" step="0.1" value="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <span>$-3$ (hẹp, úp)</span>
+                <span>$a \ne 0$</span>
+                <span>$+3$ (hẹp, ngửa)</span>
+              </div>
+              <div class="pt-1">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase mb-1.5">Hàm số mẫu trong SGK:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-preset-a="2" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = 2x² (HĐ3)</button>
+                  <button type="button" data-preset-a="0.5" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = ½x² (LT2)</button>
+                  <button type="button" data-preset-a="-1.5" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = -1,5x² (LT1)</button>
+                  <button type="button" data-preset-a="3" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = 3x² (6.4a)</button>
+                  <button type="button" data-preset-a="-0.33" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = -⅓x² (6.4b)</button>
+                  <button type="button" data-preset-a="-0.5" class="preset-a-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:border-[#1b3563] hover:bg-blue-50 transition">y = -½x² (6.7)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider x0 for Symmetry Point -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label for="sliderX0" class="text-xs sm:text-sm font-bold text-slate-800">Điểm động $M(x_0; y_0)$ &amp; đối xứng $M'$:</label>
+                <span id="valX0Label" class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">x₀ = 1.5</span>
+              </div>
+              <input id="sliderX0" type="range" min="-3" max="3" step="0.25" value="1.5" class="w-full cursor-pointer" />
+              <div id="symPointInfo" class="text-xs text-slate-600 leading-relaxed">
+                $M(1{,}5;\; 2{,}25)$ và $M'(-1{,}5;\; 2{,}25)$ đối xứng qua $Oy$.
+              </div>
+            </div>
+
+            <!-- Display Toggles -->
+            <div class="flex flex-wrap gap-3 px-1">
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer select-none">
+                <input id="chkShow5Pts" type="checkbox" checked class="w-4 h-4 rounded accent-[#0f1e3d]" />
+                <span>Hiện 5 điểm mẫu</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer select-none">
+                <input id="chkCompareBase" type="checkbox" class="w-4 h-4 rounded accent-[#0f1e3d]" />
+                <span>So sánh với $y = x^2$</span>
+              </label>
+            </div>
+
+            <!-- Live Analysis Box -->
+            <div id="labAnalysisBox" class="rounded-xl p-4 bg-blue-50/80 border border-blue-200 space-y-1.5 text-xs sm:text-sm text-slate-800">
+              <div class="font-bold text-[#0f1e3d] flex items-center gap-1.5">
+                <span>🔎</span><span>Nhận xét trực quan tự động</span>
+              </div>
+              <p id="labOrientationText"></p>
+              <p id="labExtremumText"></p>
+              <p id="labWidthText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Knowledge Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0f1e3d] text-amber-300 font-bold text-sm flex items-center justify-center">1</span>
+            <h3 class="font-bold text-slate-900 text-base">Hàm số $y = ax^2$ ($a \ne 0$)</h3>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-sm text-slate-800 leading-relaxed">
+            Hàm số $y = ax^2$ ($a \ne 0$) xác định với mọi giá trị $x \in \mathbb{R}$.
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li><strong>HĐ1 (Rơi tự do):</strong> Quãng đường $s = 4{,}9t^2$ (m). Từ độ cao $19{,}6\text{ m}$, vật chạm đất sau $t = \sqrt{19{,}6 / 4{,}9} = 2\text{ giây}$.</li>
+            <li><strong>HĐ2 (Hình tròn):</strong> Diện tích $S = \pi r^2$. Khi bán kính tăng $k$ lần thì diện tích tăng $k^2$ lần.</li>
+            <li><strong>Chú ý:</strong> Hai giá trị đối nhau $x$ và $-x$ luôn cho cùng một giá trị $y$ vì $(-x)^2 = x^2$.</li>
+          </ul>
+        </div>
+
+        <div class="card-elevated rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#0f1e3d] text-amber-300 font-bold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-bold text-slate-900 text-base">Đồ thị của hàm số $y = ax^2$ ($a \ne 0$)</h3>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-sm text-slate-800 leading-relaxed">
+            Đồ thị là một đường cong <strong>parabol</strong> đi qua gốc tọa độ $O(0; 0)$ và nhận trục tung $Oy$ làm <strong>trục đối xứng</strong>.
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Nếu $a > 0$: Đồ thị nằm phía trên trục hoành $Ox$, $O(0;0)$ là <strong>điểm thấp nhất</strong>.</li>
+            <li>Nếu $a < 0$: Đồ thị nằm phía dưới trục hoành $Ox$, $O(0;0)$ là <strong>điểm cao nhất</strong>.</li>
+            <li><strong>Quy trình 3 bước vẽ:</strong> (1) Lập bảng $5$ điểm đối xứng qua $x = 0$; (2) Biểu diễn $5$ điểm trên $Oxy$; (3) Nối trơn bằng thước parabol.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Suspension Bridge Mini-Simulator -->
+      <div class="card-elevated rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mô phỏng toán thực tế — Vận dụng 2 (Trang 8)</div>
+            <h3 class="font-bold text-slate-900 text-base">Cây cầu treo Parabol $y = 0{,}001875x^2$</h3>
+          </div>
+          <div id="bridgeReadout" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm">
+            OH = 100 m → Chiều cao CH = 18,75 m
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-8">
+            <canvas id="bridgeCanvas" class="w-full rounded-xl border border-slate-200 bg-sky-50/40 block" style="height: 220px;"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <label for="sliderBridgeX" class="block text-xs sm:text-sm font-bold text-slate-800">
+              Kéo vị trí điểm $H$ cách tâm cầu $O$ ($0$ – $200\text{ m}$):
+            </label>
+            <input id="sliderBridgeX" type="range" min="0" max="200" step="5" value="100" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>Tâm cầu $O$ ($0\text{ m}$)</span>
+              <span>$100\text{ m}$ (SGK)</span>
+              <span>Chân tháp ($200\text{ m}$)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong>Công thức:</strong> $CH = 0{,}001875 \cdot x^2$. Thử kéo về $x = 100\text{ m}$ để kiểm chứng kết quả $18{,}75\text{ m}$, hoặc kéo tới $x = 200\text{ m}$ để thấy chiều cao chạm đúng đỉnh tháp $75\text{ m}$.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LUYỆN TẬP & VẬN DỤNG SGK ==================== -->
+    <section id="panel-practice-app" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Luyện tập &amp; Vận dụng trong Bài 18 (SGK Trang 5 &amp; Trang 8)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Học sinh có thể điền trực tiếp bảng giá trị, mở lời giải từng bước và đánh dấu hoàn thành.</p>
+        </div>
+      </div>
+
+      <!-- Luyện tập 1 (Interactive Fillable Table) -->
+      <div class="card-elevated rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-1.5">Luyện tập 1 • Trang 5</span>
+            <h3 class="font-bold text-slate-900 text-base">Cho hàm số $y = -\dfrac{3}{2}x^2$. Hoàn thành bảng giá trị sau vào vở:</h3>
+          </div>
+          <button type="button" data-toggle-done="lt1" class="done-toggle-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:border-emerald-400 transition">
+            ○ Đánh dấu đã làm
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-center text-xs sm:text-sm border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-[#0f1e3d] text-white">
+                <th class="py-2 px-3 border border-slate-300">$x$</th>
+                <th class="py-2 px-2 border border-slate-300">$-3$</th>
+                <th class="py-2 px-2 border border-slate-300">$-2$</th>
+                <th class="py-2 px-2 border border-slate-300">$-1$</th>
+                <th class="py-2 px-2 border border-slate-300">$0$</th>
+                <th class="py-2 px-2 border border-slate-300">$1$</th>
+                <th class="py-2 px-2 border border-slate-300">$2$</th>
+                <th class="py-2 px-2 border border-slate-300">$3$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-slate-50">
+                <td class="py-2.5 px-3 border border-slate-300 font-bold text-[#1b3563]">$y = -\dfrac{3}{2}x^2$</td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="0" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="1" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="2" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="3" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="4" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="5" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+                <td class="p-1.5 border border-slate-300"><input type="text" data-lt1-idx="6" placeholder="?" class="lt1-input w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500">Mẹo nhập: Có thể nhập số thập phân (ví dụ <code>-13.5</code> hoặc <code>-13,5</code>) hoặc phân số (ví dụ <code>-27/2</code>, <code>-3/2</code>).</p>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="checkLt1Btn" class="px-4 py-2 rounded-xl bg-[#0f1e3d] hover:bg-[#1b3563] text-white text-xs sm:text-sm font-semibold transition">
+            ✓ Kiểm tra bảng giá trị
+          </button>
+          <button type="button" id="fillLt1Btn" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-semibold transition">
+            👁️ Hiện đáp án chuẩn
+          </button>
+          <button type="button" data-load-lab="-1.5" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            📈 Xem đồ thị trên Phòng thí nghiệm
+          </button>
+        </div>
+        <div id="lt1Feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm font-medium"></div>
+      </div>
+
+      <!-- Vận dụng 1, Luyện tập 2, Vận dụng 2 (Step-by-step reveal cards) -->
+      <div id="stepCardsContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BÀI TẬP SGK (6.1 – 6.7) ==================== -->
+    <section id="panel-exercises" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Toàn bộ Bài tập SGK Bài 18 (Trang 8 – 9)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Đầy đủ 7 bài tập từ 6.1 đến 6.7 kèm hình vẽ minh họa, ô nháp, gợi ý và lời giải chi tiết.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-ex-filter="all" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f1e3d] text-white">Tất cả (7)</button>
+          <button type="button" data-ex-filter="todo" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Chưa làm</button>
+          <button type="button" data-ex-filter="done" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Đã làm</button>
+          <button type="button" data-ex-filter="realworld" class="ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Toán thực tế</button>
+        </div>
+      </div>
+
+      <div id="sgkExercisesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: THỰC HÀNH LÀM BÀI ==================== -->
+    <section id="panel-quiz" class="hidden space-y-5">
+      <div class="card-elevated rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Thực hành tự luyện &amp; Chấm điểm tự động (10 câu)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Gồm 8 câu trắc nghiệm và 2 câu điền số bám sát Bài 18 (thang điểm 10).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="timerBadge" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
+            ⏱️ 15:00
+          </div>
+          <button type="button" id="startExamBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold transition shadow-sm">
+            ⏱️ Bật chế độ Thi thử 15 phút
+          </button>
+          <button type="button" id="resetQuizBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            ↻ Làm lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div id="quizResultBanner" class="hidden rounded-2xl p-5 bg-[#0f1e3d] text-white shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Kết quả bài làm</div>
+            <div id="quizScoreHeadline" class="text-2xl sm:text-3xl font-extrabold mt-1">8.0 / 10 điểm</div>
+            <p id="quizScoreComment" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+          </div>
+          <button type="button" id="retryQuizFromBannerBtn" class="px-4 py-2 rounded-xl bg-[#fbbf24] hover:bg-amber-300 text-[#0f1e3d] font-bold text-xs sm:text-sm transition">
+            Làm lại để cải thiện điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="quizQuestionsContainer" class="space-y-4"></div>
+
+      <!-- Submit Bar -->
+      <div class="flex justify-center pt-2">
+        <button type="button" id="submitQuizBtn" class="px-8 py-3 rounded-xl bg-[#0f1e3d] hover:bg-[#1b3563] text-white font-bold text-sm sm:text-base shadow-md transition">
+          ✓ Nộp bài &amp; Xem đáp án chi tiết
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b1630] text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="text-center sm:text-left">
+        <span class="font-bold text-amber-300">GV: Phạm Thị Tuyết Mai</span> • Trường THCS Trần Phú • Năm học 2026 – 2027
+      </div>
+      <div class="text-slate-400 text-center sm:text-right">
+        Bài 18: Hàm số y = ax² (a ≠ 0) • Toán 9 – Tập 2 – Kết nối tri thức với cuộc sống
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastHost" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
+
+  <script>
+    // ==================== SAFE STORAGE & STATE ====================
+    const STORAGE_KEY = 'toan9_bai18_tuyetmai_v1';
+    const TOTAL_SGK_ITEMS = 11; // 4 (LT1, VD1, LT2, VD2) + 7 (6.1 - 6.7)
+
+    let appState = {
+      activeTab: 'theory',
+      a: 1,
+      x0: 1.5,
+      show5Pts: true,
+      compareBase: false,
+      bridgeX: 100,
+      doneIds: {},
+      drafts: {},
+      exFilter: 'all',
+      quizSubmitted: false,
+      quizAnswers: {},
+      bestScore: null,
+      examMode: false,
+      examSecondsLeft: 900
+    };
+
+    let examTimerId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState.doneIds = parsed.doneIds || {};
+            appState.drafts = parsed.drafts || {};
+            if (typeof parsed.bestScore === 'number') appState.bestScore = parsed.bestScore;
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          doneIds: appState.doneIds,
+          drafts: appState.drafts,
+          bestScore: appState.bestScore
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function showToast(msg) {
+      const host = document.getElementById('toastHost');
+      if (!host) return;
+      host.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'toast-enter bg-[#0f1e3d] text-white border border-amber-400/50 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium';
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 2800);
+    }
+
+    // ==================== MATH RENDERING (KATEX + FALLBACK) ====================
+    function parseLatexToHtml(tex) {
+      let s = tex.trim();
+      s = s.replace(/\\dfrac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span>$1</span><span>$2</span></span>');
+      s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span>$1</span><span>$2</span></span>');
+      s = s.replace(/\\sqrt\{([^{}]+)\}/g, '√($1)');
+      s = s.replace(/\\text\{([^{}]+)\}/g, '$1');
+      s = s.replace(/\\mathbf\{([^{}]+)\}/g, '<strong>$1</strong>');
+      s = s.replace(/\\mathbb\{R\}/g, 'ℝ');
+      s = s.replace(/\\ne/g, '≠');
+      s = s.replace(/\\pm/g, '±');
+      s = s.replace(/\\cdot/g, '·');
+      s = s.replace(/\\Rightarrow/g, '⇒');
+      s = s.replace(/\\Leftrightarrow/g, '⇔');
+      s = s.replace(/\\approx/g, '≈');
+      s = s.replace(/\\in/g, '∈');
+      s = s.replace(/\\pi/g, 'π');
+      s = s.replace(/\\,/g, ' ');
+      s = s.replace(/\\;/g, ' ');
+      s = s.replace(/\{,\}/g, ',');
+      s = s.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>');
+      s = s.replace(/\^([0-9a-zA-Z])/g, '<sup>$1</sup>');
+      s = s.replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
+      s = s.replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
+      return '<span class="math-fallback">' + s + '</span>';
+    }
+
+    function renderMathInElement(root) {
+      const target = root || document.body;
+      const useKatex = typeof window.katex !== 'undefined' && typeof window.katex.renderToString === 'function';
+      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.nodeValue || !n.nodeValue.includes('$')) continue;
+        const p = n.parentElement;
+        if (!p || ['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'CODE'].includes(p.tagName)) continue;
+        nodes.push(n);
+      }
+      nodes.forEach((textNode) => {
+        const str = textNode.nodeValue;
+        const parts = str.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+        if (parts.length <= 1) return;
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (part.startsWith('$$') && part.endsWith('$$')) {
+            const tex = part.slice(2, -2);
+            const span = document.createElement('span');
+            span.className = 'block text-center my-1.5';
+            if (useKatex) {
+              try { span.innerHTML = window.katex.renderToString(tex, { displayMode: true, throwOnError: false }); }
+              catch (e) { span.innerHTML = parseLatexToHtml(tex); }
+            } else {
+              span.innerHTML = parseLatexToHtml(tex);
+            }
+            frag.appendChild(span);
+          } else if (part.startsWith('$') && part.endsWith('$')) {
+            const tex = part.slice(1, -1);
+            const span = document.createElement('span');
+            if (useKatex) {
+              try { span.innerHTML = window.katex.renderToString(tex, { displayMode: false, throwOnError: false }); }
+              catch (e) { span.innerHTML = parseLatexToHtml(tex); }
+            } else {
+              span.innerHTML = parseLatexToHtml(tex);
+            }
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    // ==================== NUMBER FORMATTING ====================
+    function fmtNum(val) {
+      if (Math.abs(val) < 1e-9) return '0';
+      const rounded = Math.round(val * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    function fmtFormulaA(a) {
+      if (Math.abs(a - 1) < 1e-6) return 'y = x²';
+      if (Math.abs(a + 1) < 1e-6) return 'y = -x²';
+      if (Math.abs(a - 0.5) < 1e-6) return 'y = 0,5x² (½x²)';
+      if (Math.abs(a + 0.5) < 1e-6) return 'y = -0,5x² (-½x²)';
+      if (Math.abs(a + 1.5) < 1e-6) return 'y = -1,5x² (-3/2 x²)';
+      if (Math.abs(a + 0.33) < 0.015) return 'y = -⅓x²';
+      return 'y = ' + fmtNum(a) + 'x²';
+    }
+
+    // ==================== TAB 1: PARABOLA CANVAS ====================
+    function drawParabolaLab() {
+      const canvas = document.getElementById('parabolaCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const xMin = -5.5, xMax = 5.5;
+      const yMin = -7.5, yMax = 7.5;
+
+      const toPxX = (x) => ((x - xMin) / (xMax - xMin)) * W;
+      const toPxY = (y) => H - ((y - yMin) / (yMax - yMin)) * H;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Grid lines
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+        const px = toPxX(gx);
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, H);
+        ctx.stroke();
+      }
+      for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+        const py = toPxY(gy);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(W, py);
+        ctx.stroke();
+      }
+
+      // Axes
+      const ox = toPxX(0);
+      const oy = toPxY(0);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.8;
+      // Ox
+      ctx.beginPath();
+      ctx.moveTo(0, oy);
+      ctx.lineTo(W - 6, oy);
+      ctx.stroke();
+      // Arrow Ox
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(W - 2, oy);
+      ctx.lineTo(W - 10, oy - 4);
+      ctx.lineTo(W - 10, oy + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Oy
+      ctx.beginPath();
+      ctx.moveTo(ox, H);
+      ctx.lineTo(ox, 6);
+      ctx.stroke();
+      // Arrow Oy
+      ctx.beginPath();
+      ctx.moveTo(ox, 2);
+      ctx.lineTo(ox - 4, 10);
+      ctx.lineTo(ox + 4, 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Axis labels & ticks
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.textAlign = 'center';
+      for (let gx = -5; gx <= 5; gx++) {
+        if (gx === 0) continue;
+        ctx.fillText(String(gx), toPxX(gx), oy + 14);
+      }
+      ctx.textAlign = 'right';
+      for (let gy = -7; gy <= 7; gy++) {
+        if (gy === 0 || gy % 2 !== 0) continue;
+        ctx.fillText(String(gy), ox - 6, toPxY(gy) + 4);
+      }
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillStyle = '#0f1e3d';
+      ctx.textAlign = 'left';
+      ctx.fillText('O', ox + 5, oy + 14);
+      ctx.fillText('x', W - 14, oy - 8);
+      ctx.fillText('y', ox + 8, 14);
+
+      // Optional comparison y = x^2
+      if (appState.compareBase) {
+        ctx.save();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        let started = false;
+        for (let px = 0; px <= W; px += 2) {
+          const x = xMin + (px / W) * (xMax - xMin);
+          const y = x * x;
+          if (y > yMax + 2 || y < yMin - 2) { started = false; continue; }
+          const py = toPxY(y);
+          if (!started) { ctx.moveTo(px, py); started = true; } else { ctx.lineTo(px, py); }
+        }
+        ctx.stroke();
+        ctx.restore();
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('y = x² (chuẩn)', toPxX(2.4), toPxY(5.8));
+      }
+
+      // Main parabola y = a x^2
+      const a = appState.a;
+      ctx.strokeStyle = a > 0 ? '#1d4ed8' : '#dc2626';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      let startedMain = false;
+      for (let px = 0; px <= W; px += 1.5) {
+        const x = xMin + (px / W) * (xMax - xMin);
+        const y = a * x * x;
+        if (y > yMax + 4 || y < yMin - 4) { startedMain = false; continue; }
+        const py = toPxY(y);
+        if (!startedMain) { ctx.moveTo(px, py); startedMain = true; } else { ctx.lineTo(px, py); }
+      }
+      ctx.stroke();
+
+      // 5 Key Points
+      if (appState.show5Pts) {
+        [-2, -1, 0, 1, 2].forEach((kx) => {
+          const ky = a * kx * kx;
+          if (ky < yMin || ky > yMax) return;
+          const ppx = toPxX(kx);
+          const ppy = toPxY(ky);
+          ctx.beginPath();
+          ctx.arc(ppx, ppy, kx === 0 ? 5.5 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = kx === 0 ? '#f59e0b' : '#0f1e3d';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+      }
+
+      // Movable symmetry points M(x0, y0) and M'(-x0, y0)
+      const x0 = appState.x0;
+      const y0 = a * x0 * x0;
+      if (y0 >= yMin && y0 <= yMax) {
+        const mx = toPxX(x0);
+        const mxSym = toPxX(-x0);
+        const my = toPxY(y0);
+
+        if (Math.abs(x0) > 0.05) {
+          ctx.save();
+          ctx.strokeStyle = '#0d9488';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(mx, my);
+          ctx.lineTo(mxSym, my);
+          ctx.stroke();
+          ctx.restore();
+
+          // M'
+          ctx.beginPath();
+          ctx.arc(mxSym, my, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#14b8a6';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.fillStyle = '#0f766e';
+          ctx.textAlign = x0 > 0 ? 'right' : 'left';
+          ctx.fillText("M'", mxSym + (x0 > 0 ? -9 : 9), my - 6);
+        }
+
+        // M
+        ctx.beginPath();
+        ctx.arc(mx, my, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#0f1e3d';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillStyle = '#b45309';
+        ctx.textAlign = x0 >= 0 ? 'left' : 'right';
+        ctx.fillText('M', mx + (x0 >= 0 ? 9 : -9), my - 6);
+      }
+    }
+
+    function updateLabUI() {
+      const a = appState.a;
+      const x0 = appState.x0;
+      const y0 = a * x0 * x0;
+
+      document.getElementById('labFormulaBadge').textContent = fmtFormulaA(a);
+      document.getElementById('valALabel').textContent = 'a = ' + fmtNum(a);
+      document.getElementById('valX0Label').textContent = 'x₀ = ' + fmtNum(x0);
+
+      document.getElementById('tblY-m2').textContent = fmtNum(a * 4);
+      document.getElementById('tblY-m1').textContent = fmtNum(a * 1);
+      document.getElementById('tblY-0').textContent = '0';
+      document.getElementById('tblY-p1').textContent = fmtNum(a * 1);
+      document.getElementById('tblY-p2').textContent = fmtNum(a * 4);
+
+      const symInfo = document.getElementById('symPointInfo');
+      if (Math.abs(x0) < 0.01) {
+        symInfo.innerHTML = 'Điểm <strong>M(0; 0)</strong> nằm đúng tại <strong>đỉnh O</strong> (trục đối xứng Oy).';
+      } else {
+        symInfo.innerHTML = `<strong>M(${fmtNum(x0)}; ${fmtNum(y0)})</strong> và <strong>M'(${fmtNum(-x0)}; ${fmtNum(y0)})</strong> có cùng tung độ nên đối xứng qua <strong>Oy</strong>.`;
+      }
+
+      document.getElementById('labOrientationText').innerHTML = a > 0
+        ? '• Vì <strong>a > 0</strong>: Parabol nằm <strong>phía trên trục hoành Ox</strong> (bề lõm quay lên trên).'
+        : '• Vì <strong>a < 0</strong>: Parabol nằm <strong>phía dưới trục hoành Ox</strong> (bề lõm quay xuống dưới).';
+
+      document.getElementById('labExtremumText').innerHTML = a > 0
+        ? '• Đỉnh <strong>O(0; 0)</strong> là <strong>điểm thấp nhất</strong> của đồ thị.'
+        : '• Đỉnh <strong>O(0; 0)</strong> là <strong>điểm cao nhất</strong> của đồ thị.';
+
+      const absA = Math.abs(a);
+      document.getElementById('labWidthText').innerHTML = absA > 1
+        ? `• Do |a| = ${fmtNum(absA)} > 1 nên parabol <strong>hẹp hơn</strong> (ôm sát trục Oy hơn) so với y = x².`
+        : absA < 1
+          ? `• Do |a| = ${fmtNum(absA)} < 1 nên parabol <strong>rộng hơn</strong> (mở rộng ra hai bên) so với y = x².`
+          : '• Do |a| = 1 nên parabol có độ rộng chuẩn bằng y = x².';
+
+      drawParabolaLab();
+    }
+
+    // ==================== BRIDGE CANVAS (VẬN DỤNG 2) ====================
+    function drawBridgeSim() {
+      const canvas = document.getElementById('bridgeCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const padX = 42, padTop = 26, padBot = 36;
+      const drawW = W - padX * 2;
+      const drawH = H - padTop - padBot;
+
+      const toX = (xm) => padX + ((xm + 220) / 440) * drawW;
+      const toY = (ym) => H - padBot - (ym / 85) * drawH;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Bridge deck
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(padX - 15, toY(0));
+      ctx.lineTo(W - padX + 15, toY(0));
+      ctx.stroke();
+
+      // Towers at x = -200 and x = 200, height = 75
+      [-200, 200].forEach((tx) => {
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(toX(tx) - 5, toY(75), 10, toY(0) - toY(75));
+      });
+
+      // Vertical suspender cables
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      for (let sx = -180; sx <= 180; sx += 20) {
+        const sy = 0.001875 * sx * sx;
+        ctx.beginPath();
+        ctx.moveTo(toX(sx), toY(0));
+        ctx.lineTo(toX(sx), toY(sy));
+        ctx.stroke();
+      }
+
+      // Main parabola cable
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let sx = -200; sx <= 200; sx += 4) {
+        const sy = 0.001875 * sx * sx;
+        if (sx === -200) ctx.moveTo(toX(sx), toY(sy));
+        else ctx.lineTo(toX(sx), toY(sy));
+      }
+      ctx.stroke();
+
+      // Oy dashed axis
+      ctx.save();
+      ctx.strokeStyle = '#64748b';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(0) + 12);
+      ctx.lineTo(toX(0), toY(82));
+      ctx.stroke();
+      ctx.restore();
+
+      // Active point H and C
+      const hx = appState.bridgeX;
+      const cy = 0.001875 * hx * hx;
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(toX(hx), toY(0));
+      ctx.lineTo(toX(hx), toY(cy));
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(toX(hx), toY(cy), 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#059669';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Labels
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = '#0f1e3d';
+      ctx.textAlign = 'center';
+      ctx.fillText('O(0;0)', toX(0), toY(0) + 16);
+      ctx.fillText('A(-200;75)', toX(-200), toY(75) - 8);
+      ctx.fillText('B(200;75)', toX(200), toY(75) - 8);
+      ctx.fillStyle = '#047857';
+      ctx.fillText(`C(${hx}; ${fmtNum(cy)})`, toX(hx), Math.max(16, toY(cy) - 10));
+      ctx.fillText('H', toX(hx), toY(0) + 16);
+
+      document.getElementById('bridgeReadout').textContent = `OH = ${hx} m → Chiều cao CH = ${fmtNum(cy)} m`;
+    }
+
+    // ==================== TAB 2: LUYỆN TẬP & VẬN DỤNG ====================
+    const LT1_ANSWERS = [-13.5, -6, -1.5, 0, -1.5, -6, -13.5];
+
+    function parseUserFraction(str) {
+      if (!str) return NaN;
+      const clean = str.trim().replace(',', '.').replace(/\s+/g, '');
+      if (clean.includes('/')) {
+        const parts = clean.split('/');
+        if (parts.length !== 2) return NaN;
+        const num = parseFloat(parts[0]);
+        const den = parseFloat(parts[1]);
+        if (isNaN(num) || isNaN(den) || den === 0) return NaN;
+        return num / den;
+      }
+      return parseFloat(clean);
+    }
+
+    const STEP_CARDS_DATA = [
+      {
+        id: 'vd1',
+        badge: 'Vận dụng 1 • Trang 5',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        title: 'Thể tích hình chóp tứ giác đều',
+        prompt: 'Cho hình chóp tứ giác đều có đáy là hình vuông cạnh $a$ (cm) và chiều cao $15\\text{ cm}$. a) Viết công thức tính thể tích $V$ của hình chóp theo $a$ và tính giá trị của $V$ khi $a = 5\\text{ cm}$. b) Nếu độ dài cạnh đáy tăng lên hai lần thì thể tích của hình chóp thay đổi thế nào?',
+        steps: [
+          '<strong>Bước 1 (Câu a — Lập công thức):</strong> Diện tích đáy hình vuông là $S = a^2\\text{ (cm}^2\\text{)}$. Áp dụng công thức $V = \\dfrac{1}{3} S \\cdot h$, ta có: $V = \\dfrac{1}{3} \\cdot a^2 \\cdot 15 = 5a^2\\text{ (cm}^3\\text{)}$.',
+          '<strong>Bước 2 (Câu a — Thay số):</strong> Khi $a = 5\\text{ cm}$, thay vào công thức $V = 5a^2$ ta được: $V = 5 \\cdot 5^2 = 5 \\cdot 25 = 125\\text{ (cm}^3\\text{)}$.',
+          '<strong>Bước 3 (Câu b — So sánh khi tăng cạnh đáy):</strong> Khi cạnh đáy tăng $2$ lần, cạnh đáy mới là $2a$. Thể tích mới là $V\' = 5 \\cdot (2a)^2 = 5 \\cdot 4a^2 = 20a^2 = 4V$. Vậy thể tích hình chóp <strong>tăng lên $4$ lần</strong>.'
+        ],
+        shortAnswers: [
+          { key: 'vd1_v', label: 'a) Thể tích V khi a = 5 cm:', unit: 'cm³', answer: 125 },
+          { key: 'vd1_k', label: 'b) Cạnh đáy tăng 2 lần thì V tăng:', unit: 'lần', answer: 4 }
+        ]
+      },
+      {
+        id: 'lt2',
+        badge: 'Luyện tập 2 • Trang 8',
+        badgeColor: 'bg-blue-100 text-blue-800',
+        title: 'Vẽ đồ thị và tìm điểm đối xứng',
+        graphPad: {
+          id: 'pad-lt2',
+          options: [{ label: 'y = ½x²', a: 0.5, yMin: -1, yMax: 5, xMin: -4, xMax: 4 }]
+        },
+        prompt: 'Vẽ đồ thị của hàm số $y = \\dfrac{1}{2}x^2$. Tìm các điểm thuộc đồ thị có tung độ bằng $2$ và nhận xét về tính đối xứng giữa các điểm đó.',
+        labPreset: 0.5,
+        steps: [
+          '<strong>Bước 1 (Lập bảng 5 điểm):</strong> Với $x \\in \\{-2; -1; 0; 1; 2\\}$ ta tính được $y \\in \\{2;\\; 0{,}5;\\; 0;\\; 0{,}5;\\; 2\\}$.',
+          '<strong>Bước 2 (Vẽ parabol):</strong> Biểu diễn 5 điểm $(-2; 2)$, $(-1; 0{,}5)$, $(0; 0)$, $(1; 0{,}5)$, $(2; 2)$ trên mặt phẳng $Oxy$ rồi nối trơn bằng thước parabol (nằm phía trên $Ox$, nhận $Oy$ làm trục đối xứng).',
+          '<strong>Bước 3 (Tìm điểm có $y = 2$ &amp; nhận xét):</strong> Thay $y = 2$ vào $y = \\dfrac{1}{2}x^2 \\Rightarrow x^2 = 4 \\Rightarrow x = 2$ hoặc $x = -2$. Có hai điểm là <strong>$(-2; 2)$</strong> và <strong>$(2; 2)$</strong>; hai điểm này <strong>đối xứng với nhau qua trục tung $Oy$</strong>.'
+        ]
+      },
+      {
+        id: 'vd2',
+        badge: 'Vận dụng 2 • Trang 8',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        title: 'Giải quyết bài toán cây cầu treo (Mở đầu)',
+        prompt: 'Trụ tháp đôi cao $75\\text{ m}$, cách nhau $400\\text{ m}$. Dây cáp có dạng đồ thị $y = ax^2$ ($a \\ne 0$) treo trên các đỉnh tháp. Tìm chiều cao $CH$ của dây cáp biết $H$ cách tâm $O$ của cầu $100\\text{ m}$.',
+        steps: [
+          '<strong>Bước 1 (Xác định tọa độ đỉnh tháp):</strong> Do hai tháp cách nhau $400\\text{ m}$ và đối xứng qua $Oy$ nên mỗi chân tháp cách $O$ một khoảng $200\\text{ m}$. Đỉnh tháp bên phải có tọa độ $B(200; 75)$.',
+          '<strong>Bước 2 (Tìm hệ số $a$):</strong> Thay $x = 200, y = 75$ vào $y = ax^2$ ta được: $75 = a \\cdot 200^2 \\Leftrightarrow 40\\,000a = 75 \\Leftrightarrow a = 0{,}001875$ (thỏa mãn $a \\ne 0$). Vậy hàm số là $y = 0{,}001875x^2$.',
+          '<strong>Bước 3 (Tính chiều cao $CH$):</strong> Tại vị trí $H$ cách tâm $O$ là $100\\text{ m}$, thay $x = 100$ vào hàm số: $y = 0{,}001875 \\cdot 100^2 = 18{,}75\\text{ (m)}$. Vậy chiều cao dây cáp là <strong>$18{,}75\\text{ m}$</strong>.'
+        ],
+        shortAnswers: [
+          { key: 'vd2_a', label: 'Hệ số a của dây cáp (số thập phân hoặc phân số):', unit: '', answer: 0.001875, tol: 0.0001 },
+          { key: 'vd2_ch', label: 'Chiều cao CH khi OH = 100 m:', unit: 'm', answer: 18.75 }
+        ]
+      }
+    ];
+
+    const revealedStepCounts = { vd1: 0, lt2: 0, vd2: 0 };
+
+    function renderStepCards() {
+      const container = document.getElementById('stepCardsContainer');
+      if (!container) return;
+      container.innerHTML = STEP_CARDS_DATA.map((item) => {
+        const count = revealedStepCounts[item.id] || 0;
+        const isDone = !!appState.doneIds[item.id];
+        const stepsHtml = item.steps.map((st, idx) => {
+          const shown = idx < count;
+          return `
+            <div class="step-item ${shown ? 'revealed' : 'hidden'} pl-4 py-2.5 pr-3 rounded-r-xl text-xs sm:text-sm text-slate-800 leading-relaxed">
+              ${st}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card-elevated rounded-2xl p-5 space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full ${item.badgeColor} text-xs font-bold mb-1.5">${item.badge}</span>
+                <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
+              </div>
+              <button type="button" data-toggle-done="${item.id}" class="done-toggle-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${isDone ? 'bg-emerald-100 border-emerald-400 text-emerald-800' : 'border-slate-300 text-slate-600 hover:bg-emerald-50'}">
+                ${isDone ? '✓ Đã hoàn thành' : '○ Đánh dấu đã làm'}
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.prompt}</p>
+            ${item.graphPad ? renderGraphPadHtml(item.graphPad) : ''}
+            ${item.shortAnswers ? renderShortAnswersHtml(item.id, item.shortAnswers) : ''}
+            <div class="space-y-2">${stepsHtml}</div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" data-next-step="${item.id}" class="px-4 py-2 rounded-xl bg-[#0f1e3d] hover:bg-[#1b3563] text-white text-xs sm:text-sm font-semibold transition">
+                ${count < item.steps.length ? `Mở Bước ${count + 1} / ${item.steps.length}` : '✓ Đã mở đủ các bước'}
+              </button>
+              ${count > 0 ? `<button type="button" data-hide-steps="${item.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">Thu gọn</button>` : ''}
+              ${item.labPreset ? `<button type="button" data-load-lab="${item.labPreset}" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-semibold transition">📈 Nạp y = ½x² lên Phòng thí nghiệm</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderMathInElement(container);
+      initAllGraphPads();
+    }
+
+    // ==================== INTERACTIVE GRAPH PADS & SHORT ANSWERS ====================
+    const graphPadStates = {};
+
+    function renderShortAnswersHtml(cardId, fields) {
+      const rows = fields.map((f) => {
+        if (f.type === 'choice') {
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl p-2.5 border border-slate-200">
+              <span class="text-xs sm:text-sm text-slate-800 font-medium">${f.label}</span>
+              <div class="flex items-center gap-1.5">
+                ${f.choices.map((ch) => `
+                  <button type="button" data-sa-choice="${f.key}" data-sa-val="${ch}" class="sa-choice-btn px-3 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-blue-50 transition">${ch}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl p-2.5 border border-slate-200">
+            <label class="text-xs sm:text-sm text-slate-800 font-medium">${f.label}</label>
+            <div class="flex items-center gap-1.5">
+              <input type="text" data-sa-input="${f.key}" placeholder="Đáp số..." class="sa-input w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              ${f.unit ? `<span class="text-xs font-semibold text-slate-600 min-w-[26px]">${f.unit}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#1b3563]">Trả lời ngắn — Tự kiểm tra nhanh</div>
+          <div class="space-y-2">${rows}</div>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <button type="button" data-check-sa="${cardId}" class="px-3.5 py-1.5 rounded-lg bg-[#0f1e3d] hover:bg-[#1b3563] text-white text-xs font-semibold transition">✓ Kiểm tra đáp án</button>
+            <span id="sa-fb-${cardId}" class="text-xs font-semibold"></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGraphPadHtml(pad) {
+      if (!graphPadStates[pad.id]) {
+        graphPadStates[pad.id] = {
+          activeOpt: 0,
+          points: [],
+          showCurve: false,
+          options: pad.options
+        };
+      }
+      const st = graphPadStates[pad.id];
+      const optBtns = pad.options.length > 1
+        ? pad.options.map((o, idx) => `
+            <button type="button" data-pad-opt="${pad.id}:${idx}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${st.activeOpt === idx ? 'bg-[#0f1e3d] text-amber-300 border-[#0f1e3d]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${o.label}</button>
+          `).join('')
+        : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#0f1e3d] text-amber-300">${pad.options[0].label}</span>`;
+
+      return `
+        <div class="rounded-xl p-3.5 bg-slate-50 border border-slate-200 space-y-3" data-graph-pad-box="${pad.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-[#1b3563]">📐 Mặt phẳng tọa độ tương tác — Nhấp vào lưới để lấy điểm &amp; vẽ parabol</div>
+            <div class="flex flex-wrap items-center gap-1.5">${optBtns}</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-8">
+              <canvas id="${pad.id}" data-pad-canvas="${pad.id}" class="w-full rounded-xl border border-slate-300 bg-white cursor-crosshair block" style="height: 290px;"></canvas>
+            </div>
+            <div class="md:col-span-4 space-y-2.5">
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Các điểm em đã chọn:</div>
+                <div id="${pad.id}-pts" class="text-xs text-slate-700 leading-relaxed min-h-[38px]">Chưa có điểm nào. Nhấp lên lưới tọa độ bên trái để chấm điểm.</div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" data-pad-verify="${pad.id}" class="w-full px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">✓ Vẽ đường parabol mẫu &amp; kiểm tra</button>
+                <button type="button" data-pad-clear="${pad.id}" class="w-full px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">↺ Xóa các điểm vẽ lại</button>
+              </div>
+              <div id="${pad.id}-fb" class="hidden rounded-lg p-2.5 text-xs font-medium leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function drawSingleGraphPad(padId) {
+      const canvas = document.getElementById(padId);
+      const st = graphPadStates[padId];
+      if (!canvas || !st) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const opt = st.options[st.activeOpt];
+      const W = rect.width;
+      const H = rect.height;
+      const { xMin, xMax, yMin, yMax, a } = opt;
+
+      const toPxX = (x) => ((x - xMin) / (xMax - xMin)) * W;
+      const toPxY = (y) => H - ((y - yMin) / (yMax - yMin)) * H;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+        ctx.beginPath(); ctx.moveTo(toPxX(gx), 0); ctx.lineTo(toPxX(gx), H); ctx.stroke();
+      }
+      for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+        ctx.beginPath(); ctx.moveTo(0, toPxY(gy)); ctx.lineTo(W, toPxY(gy)); ctx.stroke();
+      }
+
+      const ox = toPxX(0);
+      const oy = toPxY(0);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W - 5, oy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, H); ctx.lineTo(ox, 5); ctx.stroke();
+
+      ctx.font = '10px Inter, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.textAlign = 'center';
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+        if (gx === 0) continue;
+        ctx.fillText(String(gx), toPxX(gx), Math.min(H - 4, oy + 12));
+      }
+      ctx.textAlign = 'right';
+      const yStep = (yMax - yMin) > 8 ? 2 : 1;
+      for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+        if (gy === 0 || gy % yStep !== 0) continue;
+        ctx.fillText(String(gy), Math.max(16, ox - 5), toPxY(gy) + 3);
+      }
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = '#0f1e3d';
+      ctx.textAlign = 'left';
+      ctx.fillText('O', ox + 4, Math.min(H - 4, oy + 12));
+      ctx.fillText('x', W - 12, Math.max(12, oy - 6));
+      ctx.fillText('y', ox + 6, 12);
+
+      if (st.showCurve) {
+        ctx.strokeStyle = a > 0 ? '#1d4ed8' : '#dc2626';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        let started = false;
+        for (let px = 0; px <= W; px += 1.5) {
+          const x = xMin + (px / W) * (xMax - xMin);
+          const y = a * x * x;
+          if (y > yMax + 2 || y < yMin - 2) { started = false; continue; }
+          const py = toPxY(y);
+          if (!started) { ctx.moveTo(px, py); started = true; } else { ctx.lineTo(px, py); }
+        }
+        ctx.stroke();
+      }
+
+      const pts = [...st.points].sort((p1, p2) => p1.x - p2.x);
+      if (pts.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(toPxX(p.x), toPxY(p.y));
+          else ctx.lineTo(toPxX(p.x), toPxY(p.y));
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      pts.forEach((p) => {
+        const px = toPxX(p.x);
+        const py = toPxY(p.y);
+        const onCurve = Math.abs(p.y - a * p.x * p.x) < 0.25;
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = st.showCurve ? (onCurve ? '#059669' : '#e11d48') : '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#0f1e3d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      const ptsDiv = document.getElementById(padId + '-pts');
+      if (ptsDiv) {
+        ptsDiv.textContent = pts.length === 0
+          ? 'Chưa có điểm nào. Nhấp lên lưới tọa độ bên trái để chấm điểm.'
+          : pts.map((p) => `(${fmtNum(p.x)}; ${fmtNum(p.y)})`).join(', ');
+      }
+    }
+
+    function initAllGraphPads() {
+      Object.keys(graphPadStates).forEach((padId) => {
+        const canvas = document.getElementById(padId);
+        if (!canvas) return;
+        drawSingleGraphPad(padId);
+        if (canvas.dataset.bound === '1') return;
+        canvas.dataset.bound = '1';
+        canvas.addEventListener('click', (e) => {
+          const st = graphPadStates[padId];
+          const opt = st.options[st.activeOpt];
+          const rect = canvas.getBoundingClientRect();
+          const rawX = opt.xMin + ((e.clientX - rect.left) / rect.width) * (opt.xMax - opt.xMin);
+          const rawY = opt.yMax - ((e.clientY - rect.top) / rect.height) * (opt.yMax - opt.yMin);
+          const snapX = Math.round(rawX * 2) / 2;
+          const snapY = Math.round(rawY * 2) / 2;
+          const existingIdx = st.points.findIndex((p) => Math.abs(p.x - snapX) < 0.01 && Math.abs(p.y - snapY) < 0.01);
+          if (existingIdx >= 0) st.points.splice(existingIdx, 1);
+          else st.points.push({ x: snapX, y: snapY });
+          drawSingleGraphPad(padId);
+        });
+      });
+    }
+
+    // ==================== TAB 3: SGK EXERCISES 6.1 – 6.7 ====================
+    const SVG_6_5 = `
+      <svg viewBox="0 0 240 175" class="w-full max-w-[260px] rounded-xl border border-slate-200 bg-white mx-auto">
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="30" y1="20" x2="30" y2="155"/><line x1="60" y1="20" x2="60" y2="155"/><line x1="90" y1="20" x2="90" y2="155"/>
+          <line x1="150" y1="20" x2="150" y2="155"/><line x1="180" y1="20" x2="180" y2="155"/><line x1="210" y1="20" x2="210" y2="155"/>
+          <line x1="20" y1="35" x2="220" y2="35"/><line x1="20" y1="65" x2="220" y2="65"/><line x1="20" y1="95" x2="220" y2="95"/><line x1="20" y1="125" x2="220" y2="125"/>
+        </g>
+        <line x1="15" y1="145" x2="225" y2="145" stroke="#334155" stroke-width="1.5"/>
+        <line x1="120" y1="160" x2="120" y2="12" stroke="#334155" stroke-width="1.5"/>
+        <path d="M 30 10 Q 120 280 210 10" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <line x1="180" y1="145" x2="180" y2="85" stroke="#0d9488" stroke-dasharray="3,3" stroke-width="1.2"/>
+        <line x1="120" y1="85" x2="180" y2="85" stroke="#0d9488" stroke-dasharray="3,3" stroke-width="1.2"/>
+        <circle cx="180" cy="85" r="4" fill="#f59e0b" stroke="#0f1e3d" stroke-width="1.5"/>
+        <text x="186" y="83" font-size="11" font-weight="bold" fill="#0f1e3d">(2; 2)</text>
+        <text x="125" y="158" font-size="10" fill="#475569">O</text>
+        <text x="180" y="158" font-size="10" text-anchor="middle" fill="#475569">2</text>
+        <text x="112" y="89" font-size="10" text-anchor="end" fill="#475569">2</text>
+        <text x="218" y="140" font-size="11" font-weight="bold" fill="#334155">x</text>
+        <text x="126" y="20" font-size="11" font-weight="bold" fill="#334155">y</text>
+      </svg>
+    `;
+
+    const SVG_6_6 = `
+      <svg viewBox="0 0 240 175" class="w-full max-w-[260px] rounded-xl border border-slate-200 bg-white mx-auto">
+        <line x1="15" y1="88" x2="225" y2="88" stroke="#334155" stroke-width="1.5"/>
+        <line x1="120" y1="165" x2="120" y2="10" stroke="#334155" stroke-width="1.5"/>
+        <path d="M 48 16 Q 120 160 192 16" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <path d="M 80 162 Q 120 14 160 162" fill="none" stroke="#059669" stroke-width="2.5"/>
+        <text x="172" y="28" font-size="10" font-weight="bold" fill="#dc2626">Đường đỏ</text>
+        <text x="155" y="156" font-size="10" font-weight="bold" fill="#059669">Đường xanh</text>
+        <text x="126" y="100" font-size="10" fill="#475569">O</text>
+        <text x="218" y="83" font-size="11" font-weight="bold" fill="#334155">x</text>
+        <text x="126" y="18" font-size="11" font-weight="bold" fill="#334155">y</text>
+      </svg>
+    `;
+
+    const SVG_6_7 = `
+      <svg viewBox="0 0 260 175" class="w-full max-w-[280px] rounded-xl border border-slate-200 bg-white mx-auto">
+        <line x1="15" y1="28" x2="245" y2="28" stroke="#334155" stroke-width="1.4"/>
+        <line x1="130" y1="165" x2="130" y2="10" stroke="#334155" stroke-width="1.4"/>
+        <line x1="25" y1="145" x2="235" y2="145" stroke="#64748b" stroke-width="2.5"/>
+        <path d="M 40 145 Q 130 -89 220 145" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+        <rect x="100" y="67" width="60" height="78" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,2"/>
+        <text x="130" y="110" font-size="10" font-weight="bold" text-anchor="middle" fill="#b45309">Xe tải 2m × 3m</text>
+        <line x1="190" y1="145" x2="190" y2="80" stroke="#059669" stroke-width="2.2"/>
+        <circle cx="190" cy="80" r="3.5" fill="#059669"/>
+        <text x="196" y="83" font-size="10" font-weight="bold" fill="#059669">K</text>
+        <text x="190" y="159" font-size="10" text-anchor="middle" font-weight="bold" fill="#059669">H</text>
+        <text x="40" y="159" font-size="10" text-anchor="middle" fill="#334155">A(-3;-4,5)</text>
+        <text x="220" y="159" font-size="10" text-anchor="middle" fill="#334155">B(3;-4,5)</text>
+        <text x="130" y="159" font-size="10" text-anchor="middle" fill="#334155">I</text>
+        <text x="136" y="23" font-size="10" font-weight="bold" fill="#0f1e3d">O(0;0)</text>
+      </svg>
+    `;
+
+    const SGK_EXERCISES = [
+      {
+        id: 'ex61',
+        code: 'Bài 6.1 • Trang 8',
+        realworld: false,
+        tableFill: {
+          key: 'ex61',
+          formulaLabel: '$y = 0{,}25x^2$',
+          xs: [-3, -2, -1, 0, 1, 2, 3],
+          answers: [2.25, 1, 0.25, 0, 0.25, 1, 2.25],
+          displayLabels: ['2,25', '1', '0,25', '0', '0,25', '1', '2,25']
+        },
+        prompt: 'Cho hàm số $y = 0{,}25x^2$. Hoàn thành bảng giá trị với $x \\in \\{-3; -2; -1; 0; 1; 2; 3\\}$ vào vở.',
+        hint: 'Thay từng giá trị $x$ vào $y = 0{,}25x^2$. Lưu ý hai giá trị đối nhau $x$ và $-x$ cho kết quả bằng nhau.',
+        solution: 'Tính từng giá trị: $x = \\pm 3 \\Rightarrow y = 0{,}25 \\cdot 9 = 2{,}25$; $x = \\pm 2 \\Rightarrow y = 0{,}25 \\cdot 4 = 1$; $x = \\pm 1 \\Rightarrow y = 0{,}25 \\cdot 1 = 0{,}25$; $x = 0 \\Rightarrow y = 0$.<br><strong>Dãy giá trị $y$ tương ứng:</strong> $2{,}25;\\; 1;\\; 0{,}25;\\; 0;\\; 0{,}25;\\; 1;\\; 2{,}25$.'
+      },
+      {
+        id: 'ex62',
+        code: 'Bài 6.2 • Trang 8',
+        realworld: true,
+        prompt: 'Cho hình lăng trụ đứng có đáy là hình vuông cạnh $a$ (cm) và chiều cao $10\\text{ cm}$. a) Viết công thức tính thể tích $V$ của lăng trụ theo $a$ và tính giá trị của $V$ khi $a = 2\\text{ cm}$. b) Nếu độ dài cạnh đáy tăng lên hai lần thì thể tích của lăng trụ thay đổi thế nào?',
+        hint: 'Thể tích lăng trụ đứng là $V = S_{\\text{đáy}} \\cdot h = a^2 \\cdot 10$.',
+        solution: 'a) $V = a^2 \\cdot 10 = 10a^2\\text{ (cm}^3\\text{)}$. Khi $a = 2\\text{ cm}$, $V = 10 \\cdot 2^2 = 40\\text{ (cm}^3\\text{)}$.<br>b) Khi cạnh đáy là $2a$, thể tích mới $V\' = 10(2a)^2 = 40a^2 = 4V$. Vậy thể tích <strong>tăng lên $4$ lần</strong>.',
+        shortAnswers: [
+          { key: 'ex62_v', label: 'a) Thể tích V khi a = 2 cm:', unit: 'cm³', answer: 40 },
+          { key: 'ex62_k', label: 'b) Cạnh đáy tăng 2 lần thì V tăng:', unit: 'lần', answer: 4 }
+        ]
+      },
+      {
+        id: 'ex63',
+        code: 'Bài 6.3 • Trang 8',
+        realworld: true,
+        prompt: 'Diện tích toàn phần $S\\text{ (cm}^2\\text{)}$ của hình lập phương là một hàm số của độ dài cạnh $a$ (cm). a) Viết công thức của hàm số này. b) Sử dụng công thức nhận được ở câu a để tính độ dài cạnh của một hình lập phương có diện tích toàn phần là $54\\text{ cm}^2$.',
+        hint: 'Hình lập phương có $6$ mặt đều là hình vuông cạnh $a$, mỗi mặt có diện tích $a^2$.',
+        solution: 'a) Công thức diện tích toàn phần: $S = 6a^2\\text{ (cm}^2\\text{)}$ (với $a > 0$).<br>b) Thay $S = 54$ vào công thức: $6a^2 = 54 \\Leftrightarrow a^2 = 9 \\Leftrightarrow a = 3\\text{ (cm)}$ (vì $a > 0$). Vậy cạnh hình lập phương là <strong>$3\\text{ cm}$</strong>.',
+        shortAnswers: [
+          { key: 'ex63_a', label: 'b) Độ dài cạnh hình lập phương khi S = 54 cm²:', unit: 'cm', answer: 3 }
+        ]
+      },
+      {
+        id: 'ex64',
+        code: 'Bài 6.4 • Trang 8',
+        realworld: false,
+        prompt: 'Vẽ đồ thị của các hàm số sau: a) $y = 3x^2$; b) $y = -\\dfrac{1}{3}x^2$.',
+        hint: 'Lập bảng $5$ điểm đối xứng cho mỗi hàm số. Với câu b, nên chọn $x \\in \\{-3; -1; 0; 1; 3\\}$ (hoặc $\\pm 3$) để có tọa độ nguyên đẹp.',
+        solution: 'a) <strong>$y = 3x^2$:</strong> Lập bảng $5$ điểm $(-2; 12), (-1; 3), (0; 0), (1; 3), (2; 12)$. Parabol nằm trên trục $Ox$, bề lõm quay lên trên.<br>b) <strong>$y = -\\dfrac{1}{3}x^2$:</strong> Lập bảng $5$ điểm $(-3; -3), (-1; -\\dfrac{1}{3}), (0; 0), (1; -\\dfrac{1}{3}), (3; -3)$. Parabol nằm dưới trục $Ox$, bề lõm quay xuống dưới.',
+        labPreset: 3,
+        graphPad: {
+          id: 'pad-ex64',
+          options: [
+            { label: 'a) y = 3x²', a: 3, xMin: -3, xMax: 3, yMin: -1, yMax: 13 },
+            { label: 'b) y = -⅓x²', a: -1/3, xMin: -4, xMax: 4, yMin: -5, yMax: 1 }
+          ]
+        }
+      },
+      {
+        id: 'ex65',
+        code: 'Bài 6.5 • Trang 8',
+        realworld: false,
+        svg: SVG_6_5,
+        prompt: 'Biết rằng đường cong trong Hình 6.6 là một parabol $y = ax^2$. a) Tìm hệ số $a$. b) Tìm tung độ của điểm thuộc parabol có hoành độ $x = -2$. c) Tìm các điểm thuộc parabol có tung độ $y = 8$.',
+        hint: 'Quan sát Hình 6.6 thấy parabol đi qua điểm $(2; 2)$. Thay $x = 2, y = 2$ vào $y = ax^2$ để tìm $a$.',
+        solution: 'a) Parabol đi qua $(2; 2) \\Rightarrow 2 = a \\cdot 2^2 \\Leftrightarrow 4a = 2 \\Leftrightarrow a = \\dfrac{1}{2}$. Hàm số là $y = \\dfrac{1}{2}x^2$.<br>b) Tại $x = -2$: $y = \\dfrac{1}{2} \\cdot (-2)^2 = 2$. Vậy tung độ là <strong>$2$</strong>.<br>c) Thay $y = 8$: $\\dfrac{1}{2}x^2 = 8 \\Leftrightarrow x^2 = 16 \\Leftrightarrow x = \\pm 4$. Vậy hai điểm cần tìm là <strong>$(-4; 8)$ và $(4; 8)$</strong>.'
+      },
+      {
+        id: 'ex66',
+        code: 'Bài 6.6 • Trang 9',
+        realworld: false,
+        svg: SVG_6_6,
+        prompt: 'Trong Hình 6.7 có hai đường cong là đồ thị của hai hàm số $y = -3x^2$ và $y = x^2$. Hãy cho biết đường nào là đồ thị của hàm số $y = -3x^2$.',
+        hint: 'Xét dấu của hệ số $a$: khi $a > 0$ đồ thị nằm trên $Ox$; khi $a < 0$ đồ thị nằm dưới $Ox$.',
+        solution: 'Hàm số $y = -3x^2$ có hệ số $a = -3 < 0$ nên đồ thị nằm <strong>phía dưới trục hoành $Ox$</strong>. Quan sát Hình 6.7, đường màu đỏ nằm phía trên $Ox$ (là đồ thị $y = x^2$), còn <strong>đường cong màu xanh</strong> nằm phía dưới $Ox$ chính là đồ thị của hàm số $y = -3x^2$.'
+      },
+      {
+        id: 'ex67',
+        code: 'Bài 6.7 • Trang 9',
+        realworld: true,
+        svg: SVG_6_7,
+        prompt: 'Một cổng vòm được thiết kế dạng parabol $y = ax^2$ như Hình 6.8. Biết chiều rộng chân cổng $AB = 6\\text{ m}$ và chiều cao cổng $OI = 4{,}5\\text{ m}$. a) Tìm hệ số $a$, từ đó tính độ dài đoạn $HK$ biết $H$ cách điểm chính giữa $I$ là $2\\text{ m}$. b) Một xe tải rộng $2\\text{ m}$, cao $3\\text{ m}$ có thể đi qua cổng vòm không?',
+        hint: 'Chân cổng rộng $6\\text{ m}$ và cao $4{,}5\\text{ m}$ nằm phía dưới $O(0;0)$ nên điểm $B$ có tọa độ $B(3; -4{,}5)$.',
+        solution: 'a) Parabol đi qua $B(3; -4{,}5) \\Rightarrow -4{,}5 = a \\cdot 3^2 \\Rightarrow a = -\\dfrac{1}{2}$, nên $y = -\\dfrac{1}{2}x^2$. Vì $IH = 2\\text{ m}$ nên $x_K = 2 \\Rightarrow y_K = -\\dfrac{1}{2} \\cdot 2^2 = -2$. Do đó $HK = |-4{,}5| - |-2| = \\mathbf{2{,}5\\text{ m}}$.<br>b) Khi xe tải cao $3\\text{ m}$ đi ở giữa cổng, nóc xe cách đỉnh $O$ là $4{,}5 - 3 = 1{,}5\\text{ m}$ (tức $y = -1{,}5$). Giải $-\\dfrac{1}{2}x^2 = -1{,}5 \\Leftrightarrow x^2 = 3 \\Leftrightarrow x = \\pm\\sqrt{3}$. Bề rộng cổng ở độ cao $3\\text{ m}$ là $2\\sqrt{3} \\approx 3{,}46\\text{ m} > 2\\text{ m}$. Vậy <strong>xe tải có thể đi qua được cổng vòm</strong>.',
+        shortAnswers: [
+          { key: 'ex67_hk', label: 'a) Độ dài đoạn HK:', unit: 'm', answer: 2.5 },
+          { key: 'ex67_pass', type: 'choice', label: 'b) Xe tải rộng 2 m, cao 3 m có đi qua được cổng vòm không?', choices: ['Có', 'Không'], correctChoice: 'Có' }
+        ]
+      }
+    ];
+
+    function renderSgkExercises() {
+      const container = document.getElementById('sgkExercisesContainer');
+      if (!container) return;
+
+      const filtered = SGK_EXERCISES.filter((ex) => {
+        if (appState.exFilter === 'done') return !!appState.doneIds[ex.id];
+        if (appState.exFilter === 'todo') return !appState.doneIds[ex.id];
+        if (appState.exFilter === 'realworld') return ex.realworld;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="card-elevated rounded-2xl p-8 text-center text-sm text-slate-500">Không có bài tập nào khớp với bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((ex) => {
+        const isDone = !!appState.doneIds[ex.id];
+        const draftVal = (appState.drafts[ex.id] || '').replace(/</g, '&lt;');
+        return `
+          <div class="card-elevated rounded-2xl p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#0f1e3d] text-amber-300 text-xs font-bold">${ex.code}</span>
+                ${ex.realworld ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Toán thực tế</span>' : ''}
+              </div>
+              <button type="button" data-toggle-done="${ex.id}" class="done-toggle-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${isDone ? 'bg-emerald-100 border-emerald-400 text-emerald-800' : 'border-slate-300 text-slate-600 hover:bg-emerald-50'}">
+                ${isDone ? '✓ Đã hoàn thành' : '○ Đánh dấu đã làm'}
+              </button>
+            </div>
+
+            <div class="${ex.svg ? 'grid grid-cols-1 md:grid-cols-12 gap-4 items-center' : ''}">
+              <div class="${ex.svg ? 'md:col-span-8' : ''}">
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">${ex.prompt}</p>
+              </div>
+              ${ex.svg ? `<div class="md:col-span-4">${ex.svg}</div>` : ''}
+            </div>
+            ${ex.tableFill ? `
+              <div class="overflow-x-auto">
+                <table class="w-full text-center text-xs sm:text-sm border-collapse min-w-[520px]">
+                  <thead>
+                    <tr class="bg-[#0f1e3d] text-white">
+                      <th class="py-2 px-3 border border-slate-300">$x$</th>
+                      ${ex.tableFill.xs.map((vx) => `<th class="py-2 px-2 border border-slate-300">${vx}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="bg-slate-50">
+                      <td class="py-2 px-3 border border-slate-300 font-bold text-[#1b3563]">${ex.tableFill.formulaLabel}</td>
+                      ${ex.tableFill.xs.map((_, i) => `<td class="p-1.5 border border-slate-300"><input type="text" data-tbl-input="${ex.id}:${i}" placeholder="?" class="w-full text-center py-1.5 rounded-lg border border-slate-300 bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" /></td>`).join('')}
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                  <button type="button" data-check-tbl="${ex.id}" class="px-3.5 py-1.5 rounded-lg bg-[#0f1e3d] hover:bg-[#1b3563] text-white text-xs font-semibold transition">✓ Kiểm tra bảng giá trị</button>
+                  <button type="button" data-fill-tbl="${ex.id}" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">👁️ Hiện đáp án</button>
+                  <span id="tbl-fb-${ex.id}" class="text-xs font-semibold"></span>
+                </div>
+              </div>
+            ` : ''}
+            ${ex.graphPad ? renderGraphPadHtml(ex.graphPad) : ''}
+            ${ex.shortAnswers ? renderShortAnswersHtml(ex.id, ex.shortAnswers) : ''}
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Ô nháp tự làm (tự động lưu):</label>
+              <textarea data-draft-id="${ex.id}" rows="2" placeholder="Nhập lời giải nháp hoặc kết quả của em tại đây..." class="ex-draft-box w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">${draftVal}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-toggle-hint="${ex.id}" class="px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold transition">
+                💡 Gợi ý
+              </button>
+              <button type="button" data-toggle-sol="${ex.id}" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-xs font-semibold transition">
+                📖 Xem lời giải chi tiết
+              </button>
+              ${ex.labPreset ? `<button type="button" data-load-lab="${ex.labPreset}" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">📈 Xem trên Phòng thí nghiệm</button>` : ''}
+            </div>
+
+            <div id="hint-${ex.id}" class="hidden p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <strong>Gợi ý:</strong> ${ex.hint}
+            </div>
+            <div id="sol-${ex.id}" class="hidden p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+              <strong>Lời giải:</strong> ${ex.solution}
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderMathInElement(container);
+      initAllGraphPads();
+    }
+
+    // ==================== TAB 4: AUTO-GRADED QUIZ (10 QUESTIONS) ====================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        type: 'mcq',
+        question: 'Trong các hàm số sau, hàm số nào có dạng $y = ax^2$ ($a \\ne 0$)?',
+        options: ['$y = 2x + 1$', '$y = -\\dfrac{3}{4}x^2$', '$y = \\dfrac{2}{x^2}$', '$y = 0 \\cdot x^2$'],
+        correct: 1,
+        explain: 'Hàm số $y = -\\dfrac{3}{4}x^2$ có hệ số $a = -\\dfrac{3}{4} \\ne 0$ nên có dạng $y = ax^2$.'
+      },
+      {
+        id: 'q2',
+        type: 'mcq',
+        question: 'Cho hàm số $y = -\\dfrac{3}{2}x^2$. Giá trị của $y$ khi $x = -2$ là:',
+        options: ['$6$', '$-6$', '$-3$', '$3$'],
+        correct: 1,
+        explain: 'Thay $x = -2$: $y = -\\dfrac{3}{2} \\cdot (-2)^2 = -\\dfrac{3}{2} \\cdot 4 = -6$.'
+      },
+      {
+        id: 'q3',
+        type: 'mcq',
+        question: 'Đồ thị của hàm số $y = ax^2$ ($a \\ne 0$) luôn nhận đường thẳng nào làm trục đối xứng?',
+        options: ['Trục hoành $Ox$', 'Đường thẳng $y = x$', 'Trục tung $Oy$', 'Đường thẳng $x = a$'],
+        correct: 2,
+        explain: 'Mọi parabol $y = ax^2$ ($a \\ne 0$) đều có đỉnh $O(0;0)$ và nhận trục tung $Oy$ làm trục đối xứng.'
+      },
+      {
+        id: 'q4',
+        type: 'mcq',
+        question: 'Với giá trị nào của $a$ thì đồ thị hàm số $y = ax^2$ nằm hoàn toàn phía dưới trục hoành (trừ gốc tọa độ $O$)?',
+        options: ['$a > 0$', '$a < 0$', '$a \\ge 0$', '$a = 1$'],
+        correct: 1,
+        explain: 'Khi $a < 0$, ta có $y = ax^2 \\le 0$ với mọi $x$, nên đồ thị nằm phía dưới trục hoành $Ox$ và $O(0;0)$ là điểm cao nhất.'
+      },
+      {
+        id: 'q5',
+        type: 'mcq',
+        question: 'Điểm nào sau đây thuộc đồ thị hàm số $y = \\dfrac{1}{2}x^2$?',
+        options: ['$A(2; 4)$', '$B(-2; -2)$', '$C(-2; 2)$', '$D(4; 4)$'],
+        correct: 2,
+        explain: 'Với $x = -2$, $y = \\dfrac{1}{2} \\cdot (-2)^2 = 2$, nên điểm $C(-2; 2)$ thuộc đồ thị.'
+      },
+      {
+        id: 'q6',
+        type: 'mcq',
+        question: 'Cho parabol $y = ax^2$ đi qua điểm $M(3; -18)$. Hệ số $a$ bằng:',
+        options: ['$a = 2$', '$a = -2$', '$a = -6$', '$a = -\\dfrac{1}{2}$'],
+        correct: 1,
+        explain: 'Thay $x = 3, y = -18$: $-18 = a \\cdot 3^2 \\Leftrightarrow 9a = -18 \\Leftrightarrow a = -2$.'
+      },
+      {
+        id: 'q7',
+        type: 'mcq',
+        question: 'Trên đồ thị hàm số $y = 2x^2$, điểm đối xứng với điểm $P(3; 18)$ qua trục tung $Oy$ có tọa độ là:',
+        options: ['$P\'(3; -18)$', '$P\'(-3; -18)$', '$P\'(-3; 18)$', '$P\'(18; 3)$'],
+        correct: 2,
+        explain: 'Hai điểm đối xứng qua $Oy$ có hoành độ đối nhau và cùng tung độ, nên $P\'(-3; 18)$.'
+      },
+      {
+        id: 'q8',
+        type: 'mcq',
+        question: 'Một hình chóp tứ giác đều có chiều cao không đổi. Nếu độ dài cạnh đáy tăng lên $3$ lần thì thể tích của hình chóp tăng lên:',
+        options: ['$3$ lần', '$6$ lần', '$9$ lần', '$27$ lần'],
+        correct: 2,
+        explain: 'Vì $V = \\dfrac{1}{3}a^2 h$ tỉ lệ với $a^2$, khi $a$ tăng $3$ lần thì $a^2$ tăng $3^2 = 9$ lần.'
+      },
+      {
+        id: 'q9',
+        type: 'num',
+        question: '<strong>(Điền số)</strong> Một vật rơi tự do theo công thức $s = 4{,}9t^2$ (m). Nếu thả vật từ độ cao $19{,}6\\text{ m}$ thì sau bao nhiêu giây vật chạm đất?',
+        correctNum: 2,
+        unit: 'giây',
+        explain: 'Giải $4{,}9t^2 = 19{,}6 \\Leftrightarrow t^2 = 4 \\Leftrightarrow t = 2$ (vì $t > 0$).'
+      },
+      {
+        id: 'q10',
+        type: 'num',
+        question: '<strong>(Điền số)</strong> Trong bài toán cây cầu treo $y = 0{,}001875x^2$, tại vị trí điểm $H$ cách tâm cầu $O$ đúng $100\\text{ m}$, chiều cao $CH$ của dây cáp bằng bao nhiêu mét?',
+        correctNum: 18.75,
+        unit: 'mét',
+        explain: 'Thay $x = 100$: $y = 0{,}001875 \\cdot 100^2 = 18{,}75\\text{ (m)}$.'
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizQuestionsContainer');
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const userAns = appState.quizAnswers[q.id];
+        let bodyHtml = '';
+
+        if (q.type === 'mcq') {
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">` + q.options.map((opt, oi) => {
+            const selected = userAns === oi;
+            let cls = 'border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-blue-300 text-slate-800';
+            if (appState.quizSubmitted) {
+              if (oi === q.correct) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+              else if (selected && oi !== q.correct) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+              else cls = 'border-slate-200 bg-white text-slate-500';
+            } else if (selected) {
+              cls = 'border-[#1b3563] bg-blue-50 text-[#0f1e3d] font-semibold ring-1 ring-[#1b3563]';
+            }
+            return `
+              <button type="button" data-q-id="${q.id}" data-q-opt="${oi}" ${appState.quizSubmitted ? 'disabled' : ''} class="quiz-opt-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-2.5 ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${letters[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('') + `</div>`;
+        } else {
+          const valStr = userAns !== undefined ? String(userAns) : '';
+          let borderCls = 'border-slate-300 bg-white';
+          if (appState.quizSubmitted) {
+            const parsed = parseUserFraction(valStr);
+            const ok = !isNaN(parsed) && Math.abs(parsed - q.correctNum) < 0.02;
+            borderCls = ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900';
+          }
+          bodyHtml = `
+            <div class="mt-3 flex items-center gap-2.5">
+              <input type="text" data-q-num="${q.id}" value="${valStr.replace(/"/g, '&quot;')}" ${appState.quizSubmitted ? 'disabled' : ''} placeholder="Nhập đáp số..." class="quiz-num-input w-44 px-3.5 py-2 rounded-xl border text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 ${borderCls}" />
+              <span class="text-xs sm:text-sm text-slate-600 font-medium">${q.unit}</span>
+            </div>
+          `;
+        }
+
+        let explainHtml = '';
+        if (appState.quizSubmitted) {
+          let isRight = false;
+          if (q.type === 'mcq') isRight = userAns === q.correct;
+          else {
+            const parsed = parseUserFraction(userAns);
+            isRight = !isNaN(parsed) && Math.abs(parsed - q.correctNum) < 0.02;
+          }
+          explainHtml = `
+            <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${isRight ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+              <strong>${isRight ? '✓ Chính xác!' : '✗ Chưa chính xác.'}</strong> ${q.explain}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="card-elevated rounded-2xl p-5">
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[#0f1e3d] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <div class="flex-1">
+                <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">${q.question}</div>
+                ${bodyHtml}
+                ${explainHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMathInElement(container);
+    }
+
+    function submitQuiz() {
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+      appState.quizSubmitted = true;
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        const ua = appState.quizAnswers[q.id];
+        if (q.type === 'mcq') {
+          if (ua === q.correct) correctCount++;
+        } else {
+          const parsed = parseUserFraction(ua);
+          if (!isNaN(parsed) && Math.abs(parsed - q.correctNum) < 0.02) correctCount++;
+        }
+      });
+
+      const score10 = correctCount;
+      if (appState.bestScore === null || score10 > appState.bestScore) {
+        appState.bestScore = score10;
+        saveState();
+      }
+
+      const banner = document.getElementById('quizResultBanner');
+      banner.classList.remove('hidden');
+      document.getElementById('quizScoreHeadline').textContent = `${score10},0 / 10 điểm (${correctCount}/10 câu đúng)`;
+      document.getElementById('quizScoreComment').textContent =
+        score10 >= 9 ? 'Xuất sắc! Em đã nắm rất chắc kiến thức Bài 18 và vận dụng đồ thị parabol rất tốt.' :
+        score10 >= 7 ? 'Khá tốt! Em hãy xem lại lời giải chi tiết ở các câu còn sai để đạt điểm tuyệt đối nhé.' :
+        'Em cần ôn lại tính chất dấu của hệ số a, tính đối xứng qua Oy và thử làm lại lần nữa nhé!';
+
+      document.getElementById('submitQuizBtn').classList.add('hidden');
+      renderQuiz();
+      updateProgressUI();
+      showToast(`Đã chấm bài: ${score10}/10 điểm!`);
+    }
+
+    function resetQuiz(startExam) {
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+      appState.quizSubmitted = false;
+      appState.quizAnswers = {};
+      appState.examMode = !!startExam;
+      appState.examSecondsLeft = 900;
+
+      document.getElementById('quizResultBanner').classList.add('hidden');
+      document.getElementById('submitQuizBtn').classList.remove('hidden');
+
+      const timerBadge = document.getElementById('timerBadge');
+      if (appState.examMode) {
+        timerBadge.classList.remove('hidden');
+        updateTimerText();
+        examTimerId = setInterval(() => {
+          appState.examSecondsLeft--;
+          updateTimerText();
+          if (appState.examSecondsLeft <= 0) {
+            clearInterval(examTimerId);
+            examTimerId = null;
+            submitQuiz();
+          }
+        }, 1000);
+        showToast('Đã bật chế độ Thi thử 15 phút!');
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+      renderQuiz();
+    }
+
+    function updateTimerText() {
+      const m = Math.floor(appState.examSecondsLeft / 60);
+      const s = appState.examSecondsLeft % 60;
+      document.getElementById('timerBadge').textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // ==================== PROGRESS & TABS ====================
+    function updateProgressUI() {
+      const doneCount = Object.values(appState.doneIds).filter(Boolean).length;
+      const quizBonus = appState.bestScore !== null ? 1 : 0;
+      const pct = Math.round(((doneCount + quizBonus) / (TOTAL_SGK_ITEMS + 1)) * 100);
+
+      document.getElementById('headerProgressText').textContent = `Tiến độ: ${pct}%`;
+      document.getElementById('headerProgressBar').style.width = `${pct}%`;
+
+      // Sync LT1 done button
+      const lt1Btn = document.querySelector('[data-toggle-done="lt1"]');
+      if (lt1Btn) {
+        const isDone = !!appState.doneIds.lt1;
+        lt1Btn.textContent = isDone ? '✓ Đã hoàn thành' : '○ Đánh dấu đã làm';
+        lt1Btn.className = `done-toggle-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${isDone ? 'bg-emerald-100 border-emerald-400 text-emerald-800' : 'border-slate-300 text-slate-600 hover:bg-emerald-50'}`;
+      }
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      ['theory', 'practice-app', 'exercises', 'quiz'].forEach((id) => {
+        const panel = document.getElementById('panel-' + id);
+        const btn = document.getElementById('tabBtn-' + id);
+        if (panel) panel.classList.toggle('hidden', id !== tabId);
+        if (btn) {
+          btn.classList.toggle('active', id === tabId);
+          btn.classList.toggle('text-slate-600', id !== tabId);
+        }
+      });
+      if (tabId === 'theory') {
+        setTimeout(() => {
+          drawParabolaLab();
+          drawBridgeSim();
+        }, 30);
+      } else if (tabId === 'practice-app' || tabId === 'exercises') {
+        setTimeout(() => initAllGraphPads(), 30);
+      }
+    }
+
+    // ==================== EVENT WIRING ====================
+    function initEvents() {
+      // Main tabs & hero jump buttons
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-jump-tab'));
+          window.scrollTo({ top: 320, behavior: 'smooth' });
+        });
+      });
+
+      // Opening answer toggle
+      document.getElementById('toggleOpeningAnswerBtn').addEventListener('click', () => {
+        const box = document.getElementById('openingAnswerBox');
+        const lbl = document.getElementById('toggleOpeningAnswerLabel');
+        const willShow = box.classList.contains('hidden');
+        box.classList.toggle('hidden');
+        lbl.textContent = willShow ? 'Ẩn đáp án tình huống mở đầu' : 'Xem đáp án sau khi học xong';
+      });
+
+      // Lab sliders & checkboxes
+      const sliderA = document.getElementById('sliderA');
+      sliderA.addEventListener('input', () => {
+        let v = parseFloat(sliderA.value);
+        if (Math.abs(v) < 0.05) {
+          v = appState.a >= 0 ? -0.1 : 0.1;
+          sliderA.value = String(v);
+        }
+        appState.a = v;
+        updateLabUI();
+      });
+
+      document.querySelectorAll('.preset-a-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseFloat(btn.getAttribute('data-preset-a'));
+          appState.a = val;
+          sliderA.value = String(val);
+          updateLabUI();
+        });
+      });
+
+      const sliderX0 = document.getElementById('sliderX0');
+      sliderX0.addEventListener('input', () => {
+        appState.x0 = parseFloat(sliderX0.value);
+        updateLabUI();
+      });
+
+      document.getElementById('chkShow5Pts').addEventListener('change', (e) => {
+        appState.show5Pts = e.target.checked;
+        drawParabolaLab();
+      });
+      document.getElementById('chkCompareBase').addEventListener('change', (e) => {
+        appState.compareBase = e.target.checked;
+        drawParabolaLab();
+      });
+
+      // Bridge slider
+      const sliderBridgeX = document.getElementById('sliderBridgeX');
+      sliderBridgeX.addEventListener('input', () => {
+        appState.bridgeX = parseInt(sliderBridgeX.value, 10);
+        drawBridgeSim();
+      });
+
+      // LT1 table check & fill
+      document.getElementById('checkLt1Btn').addEventListener('click', () => {
+        const inputs = document.querySelectorAll('.lt1-input');
+        let okCount = 0;
+        inputs.forEach((inp) => {
+          const idx = parseInt(inp.getAttribute('data-lt1-idx'), 10);
+          const val = parseUserFraction(inp.value);
+          const isOk = !isNaN(val) && Math.abs(val - LT1_ANSWERS[idx]) < 0.02;
+          if (isOk) {
+            okCount++;
+            inp.classList.remove('border-rose-400', 'bg-rose-50');
+            inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else {
+            inp.classList.remove('border-emerald-500', 'bg-emerald-50');
+            inp.classList.add('border-rose-400', 'bg-rose-50');
+          }
+        });
+        const fb = document.getElementById('lt1Feedback');
+        fb.classList.remove('hidden');
+        if (okCount === 7) {
+          fb.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
+          fb.textContent = '✓ Tuyệt vời! Em đã điền chính xác cả 7/7 giá trị của bảng hàm số y = -3/2 x².';
+          appState.doneIds.lt1 = true;
+          saveState();
+          updateProgressUI();
+        } else {
+          fb.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+          fb.textContent = `Em đã đúng ${okCount}/7 ô. Hãy kiểm tra lại các ô viền đỏ (nhớ bình phương x trước khi nhân với -3/2).`;
+        }
+      });
+
+      document.getElementById('fillLt1Btn').addEventListener('click', () => {
+        const labels = ['-27/2', '-6', '-3/2', '0', '-3/2', '-6', '-27/2'];
+        document.querySelectorAll('.lt1-input').forEach((inp) => {
+          const idx = parseInt(inp.getAttribute('data-lt1-idx'), 10);
+          inp.value = labels[idx];
+          inp.classList.remove('border-rose-400', 'bg-rose-50');
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        });
+        const fb = document.getElementById('lt1Feedback');
+        fb.classList.remove('hidden');
+        fb.className = 'rounded-xl p-3.5 text-xs sm:text-sm font-medium bg-blue-50 border border-blue-200 text-blue-900';
+        fb.textContent = 'Đã hiển thị đáp án chuẩn SGK: -27/2 (-13,5); -6; -3/2 (-1,5); 0; -3/2; -6; -27/2.';
+      });
+
+      // Delegated clicks for Tab 2, Tab 3, Tab 4
+      document.body.addEventListener('click', (e) => {
+        const toggleDone = e.target.closest('[data-toggle-done]');
+        if (toggleDone) {
+          const id = toggleDone.getAttribute('data-toggle-done');
+          appState.doneIds[id] = !appState.doneIds[id];
+          saveState();
+          updateProgressUI();
+          renderStepCards();
+          renderSgkExercises();
+          showToast(appState.doneIds[id] ? 'Đã đánh dấu hoàn thành!' : 'Đã bỏ đánh dấu hoàn thành.');
+          return;
+        }
+
+        const nextStep = e.target.closest('[data-next-step]');
+        if (nextStep) {
+          const id = nextStep.getAttribute('data-next-step');
+          const item = STEP_CARDS_DATA.find((x) => x.id === id);
+          if (item && (revealedStepCounts[id] || 0) < item.steps.length) {
+            revealedStepCounts[id] = (revealedStepCounts[id] || 0) + 1;
+            renderStepCards();
+          }
+          return;
+        }
+
+        const hideSteps = e.target.closest('[data-hide-steps]');
+        if (hideSteps) {
+          const id = hideSteps.getAttribute('data-hide-steps');
+          revealedStepCounts[id] = 0;
+          renderStepCards();
+          return;
+        }
+
+        const loadLab = e.target.closest('[data-load-lab]');
+        if (loadLab) {
+          const val = parseFloat(loadLab.getAttribute('data-load-lab'));
+          appState.a = val;
+          document.getElementById('sliderA').value = String(val);
+          switchTab('theory');
+          updateLabUI();
+          window.scrollTo({ top: 380, behavior: 'smooth' });
+          showToast(`Đã nạp ${fmtFormulaA(val)} lên Phòng thí nghiệm!`);
+          return;
+        }
+
+        const hintBtn = e.target.closest('[data-toggle-hint]');
+        if (hintBtn) {
+          const id = hintBtn.getAttribute('data-toggle-hint');
+          const el = document.getElementById('hint-' + id);
+          if (el) el.classList.toggle('hidden');
+          return;
+        }
+
+        const solBtn = e.target.closest('[data-toggle-sol]');
+        if (solBtn) {
+          const id = solBtn.getAttribute('data-toggle-sol');
+          const el = document.getElementById('sol-' + id);
+          if (el) el.classList.toggle('hidden');
+          return;
+        }
+
+        const exFilter = e.target.closest('[data-ex-filter]');
+        if (exFilter) {
+          appState.exFilter = exFilter.getAttribute('data-ex-filter');
+          document.querySelectorAll('.ex-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-ex-filter') === appState.exFilter;
+            b.className = active
+              ? 'ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f1e3d] text-white'
+              : 'ex-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+          });
+          renderSgkExercises();
+          return;
+        }
+
+        const checkTbl = e.target.closest('[data-check-tbl]');
+        if (checkTbl) {
+          const exId = checkTbl.getAttribute('data-check-tbl');
+          const ex = SGK_EXERCISES.find((x) => x.id === exId);
+          if (ex && ex.tableFill) {
+            let ok = 0;
+            ex.tableFill.answers.forEach((ans, i) => {
+              const inp = document.querySelector(`[data-tbl-input="${exId}:${i}"]`);
+              if (!inp) return;
+              const v = parseUserFraction(inp.value);
+              const right = !isNaN(v) && Math.abs(v - ans) < 0.02;
+              inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+              inp.classList.add(right ? 'border-emerald-500' : 'border-rose-400', right ? 'bg-emerald-50' : 'bg-rose-50');
+              if (right) ok++;
+            });
+            const fb = document.getElementById('tbl-fb-' + exId);
+            if (fb) {
+              fb.className = ok === ex.tableFill.answers.length ? 'text-xs font-semibold text-emerald-700' : 'text-xs font-semibold text-amber-700';
+              fb.textContent = ok === ex.tableFill.answers.length ? `✓ Chính xác ${ok}/${ex.tableFill.answers.length} ô!` : `Đúng ${ok}/${ex.tableFill.answers.length} ô — em kiểm tra lại các ô viền đỏ nhé.`;
+            }
+          }
+          return;
+        }
+
+        const fillTbl = e.target.closest('[data-fill-tbl]');
+        if (fillTbl) {
+          const exId = fillTbl.getAttribute('data-fill-tbl');
+          const ex = SGK_EXERCISES.find((x) => x.id === exId);
+          if (ex && ex.tableFill) {
+            ex.tableFill.displayLabels.forEach((lbl, i) => {
+              const inp = document.querySelector(`[data-tbl-input="${exId}:${i}"]`);
+              if (!inp) return;
+              inp.value = lbl;
+              inp.classList.remove('border-rose-400', 'bg-rose-50');
+              inp.classList.add('border-emerald-500', 'bg-emerald-50');
+            });
+            const fb = document.getElementById('tbl-fb-' + exId);
+            if (fb) { fb.className = 'text-xs font-semibold text-blue-700'; fb.textContent = 'Đã hiển thị đáp án chuẩn.'; }
+          }
+          return;
+        }
+
+        const saChoiceBtn = e.target.closest('.sa-choice-btn');
+        if (saChoiceBtn) {
+          const key = saChoiceBtn.getAttribute('data-sa-choice');
+          const val = saChoiceBtn.getAttribute('data-sa-val');
+          document.querySelectorAll(`[data-sa-choice="${key}"]`).forEach((b) => {
+            b.classList.remove('bg-[#0f1e3d]', 'text-white', 'border-[#0f1e3d]');
+            b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+          });
+          saChoiceBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+          saChoiceBtn.classList.add('bg-[#0f1e3d]', 'text-white', 'border-[#0f1e3d]');
+          window.__saChoices = window.__saChoices || {};
+          window.__saChoices[key] = val;
+          return;
+        }
+
+        const checkSa = e.target.closest('[data-check-sa]');
+        if (checkSa) {
+          const cardId = checkSa.getAttribute('data-check-sa');
+          const item = STEP_CARDS_DATA.find((x) => x.id === cardId) || SGK_EXERCISES.find((x) => x.id === cardId);
+          if (item && item.shortAnswers) {
+            let ok = 0;
+            item.shortAnswers.forEach((f) => {
+              if (f.type === 'choice') {
+                const picked = (window.__saChoices || {})[f.key];
+                if (picked === f.correctChoice) ok++;
+              } else {
+                const inp = document.querySelector(`[data-sa-input="${f.key}"]`);
+                if (!inp) return;
+                const v = parseUserFraction(inp.value);
+                const tol = f.tol || 0.02;
+                const right = !isNaN(v) && Math.abs(v - f.answer) <= tol;
+                inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-400', 'bg-rose-50');
+                inp.classList.add(right ? 'border-emerald-500' : 'border-rose-400', right ? 'bg-emerald-50' : 'bg-rose-50');
+                if (right) ok++;
+              }
+            });
+            const fb = document.getElementById('sa-fb-' + cardId);
+            if (fb) {
+              fb.className = ok === item.shortAnswers.length ? 'text-xs font-semibold text-emerald-700' : 'text-xs font-semibold text-amber-700';
+              fb.textContent = ok === item.shortAnswers.length
+                ? `✓ Chính xác ${ok}/${item.shortAnswers.length} câu trả lời ngắn!`
+                : `Đúng ${ok}/${item.shortAnswers.length} câu — em kiểm tra lại nhé.`;
+            }
+          }
+          return;
+        }
+
+        const padOptBtn = e.target.closest('[data-pad-opt]');
+        if (padOptBtn) {
+          const [padId, idxStr] = padOptBtn.getAttribute('data-pad-opt').split(':');
+          const st = graphPadStates[padId];
+          if (st) {
+            st.activeOpt = parseInt(idxStr, 10);
+            st.points = [];
+            st.showCurve = false;
+            const box = document.querySelector(`[data-graph-pad-box="${padId}"]`);
+            if (box) {
+              box.querySelectorAll('[data-pad-opt]').forEach((b, bi) => {
+                b.className = bi === st.activeOpt
+                  ? 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition bg-[#0f1e3d] text-amber-300 border-[#0f1e3d]'
+                  : 'px-2.5 py-1 rounded-lg text-xs font-semibold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+              });
+            }
+            const fb = document.getElementById(padId + '-fb');
+            if (fb) fb.classList.add('hidden');
+            drawSingleGraphPad(padId);
+          }
+          return;
+        }
+
+        const padClear = e.target.closest('[data-pad-clear]');
+        if (padClear) {
+          const padId = padClear.getAttribute('data-pad-clear');
+          const st = graphPadStates[padId];
+          if (st) {
+            st.points = [];
+            st.showCurve = false;
+            const fb = document.getElementById(padId + '-fb');
+            if (fb) fb.classList.add('hidden');
+            drawSingleGraphPad(padId);
+          }
+          return;
+        }
+
+        const padVerify = e.target.closest('[data-pad-verify]');
+        if (padVerify) {
+          const padId = padVerify.getAttribute('data-pad-verify');
+          const st = graphPadStates[padId];
+          if (st) {
+            st.showCurve = true;
+            const opt = st.options[st.activeOpt];
+            const good = st.points.filter((p) => Math.abs(p.y - opt.a * p.x * p.x) < 0.25).length;
+            const fb = document.getElementById(padId + '-fb');
+            if (fb) {
+              fb.classList.remove('hidden');
+              if (st.points.length === 0) {
+                fb.className = 'rounded-lg p-2.5 text-xs font-medium bg-blue-50 border border-blue-200 text-blue-900';
+                fb.textContent = 'Đã hiển thị đồ thị chuẩn. Hãy nhấp lên lưới để thử tự chấm 5 điểm đối xứng!';
+              } else {
+                fb.className = good === st.points.length
+                  ? 'rounded-lg p-2.5 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900'
+                  : 'rounded-lg p-2.5 text-xs font-medium bg-amber-50 border border-amber-200 text-amber-900';
+                fb.textContent = `Có ${good}/${st.points.length} điểm em chấm nằm đúng trên parabol (chấm xanh = đúng, chấm đỏ = lệch).`;
+              }
+            }
+            drawSingleGraphPad(padId);
+          }
+          return;
+        }
+
+        const quizOpt = e.target.closest('.quiz-opt-btn');
+        if (quizOpt && !appState.quizSubmitted) {
+          const qid = quizOpt.getAttribute('data-q-id');
+          const oi = parseInt(quizOpt.getAttribute('data-q-opt'), 10);
+          appState.quizAnswers[qid] = oi;
+          renderQuiz();
+          return;
+        }
+      });
+
+      // Delegated inputs for drafts and numeric quiz inputs
+      document.body.addEventListener('input', (e) => {
+        if (e.target.classList.contains('ex-draft-box')) {
+          const id = e.target.getAttribute('data-draft-id');
+          appState.drafts[id] = e.target.value;
+          saveState();
+        }
+        if (e.target.classList.contains('quiz-num-input')) {
+          const qid = e.target.getAttribute('data-q-num');
+          appState.quizAnswers[qid] = e.target.value;
+        }
+      });
+
+      // Quiz controls
+      document.getElementById('submitQuizBtn').addEventListener('click', submitQuiz);
+      document.getElementById('resetQuizBtn').addEventListener('click', () => resetQuiz(false));
+      document.getElementById('retryQuizFromBannerBtn').addEventListener('click', () => resetQuiz(false));
+      document.getElementById('startExamBtn').addEventListener('click', () => resetQuiz(true));
+
+      window.addEventListener('resize', () => {
+        if (appState.activeTab === 'theory') {
+          drawParabolaLab();
+          drawBridgeSim();
+        }
+      });
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderStepCards();
+      renderSgkExercises();
+      renderQuiz();
+      initEvents();
+      updateProgressUI();
+      updateLabUI();
+      drawBridgeSim();
+      renderMathInElement(document.body);
+    });
+
+    window.addEventListener('load', () => {
+      // Re-render math if KaTeX finished loading late
+      if (typeof window.katex !== 'undefined') {
+        renderMathInElement(document.body);
+      }
+      drawParabolaLab();
+      drawBridgeSim();
+    });
+  </script>
+</body>
+</html>
